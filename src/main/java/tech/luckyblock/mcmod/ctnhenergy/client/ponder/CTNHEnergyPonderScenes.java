@@ -9,8 +9,6 @@ import appeng.api.ids.AEPartIds;
 import appeng.core.definitions.AEItems;
 import tech.luckyblock.mcmod.ctnhenergy.client.ponder.ae2.*;
 
-import java.util.ArrayList;
-
 import static tech.luckyblock.mcmod.ctnhenergy.client.ponder.CTNHEnergyPonderTags.AEOriginal;
 
 public final class CTNHEnergyPonderScenes {
@@ -35,13 +33,7 @@ public final class CTNHEnergyPonderScenes {
                 .addStoryBoard("budding_quartz/budding_quart", BuddingQuartz::repair, AEOriginal);
 
         // 线缆
-        var cables = new ArrayList<ResourceLocation>();
-        cables.addAll(AEPartIds.CABLE_GLASS.values());
-        cables.addAll(AEPartIds.CABLE_COVERED.values());
-        cables.addAll(AEPartIds.CABLE_DENSE_COVERED.values());
-        cables.addAll(AEPartIds.CABLE_SMART.values());
-        cables.addAll(AEPartIds.CABLE_DENSE_SMART.values());
-        helper.forComponents(cables.toArray(ResourceLocation[]::new))
+        helper.forComponents(CTNHEnergyPonderTags.cableComponents())
                 .addStoryBoard("cable/cable", Cable::cable, AEOriginal)
                 .addStoryBoard("cable/small_cable", Cable::smallCable, AEOriginal)
                 .addStoryBoard("cable/dense_cable", Cable::denseCable, AEOriginal);
