@@ -124,5 +124,4 @@ public class BuddingQuartz {
         scene.showText(60, "Place growth accelerators to speed up growth (they stack)", "放置催生器可加速母岩生长（催生器可叠加）");
         scene.idle(20);
     }
-
 }
