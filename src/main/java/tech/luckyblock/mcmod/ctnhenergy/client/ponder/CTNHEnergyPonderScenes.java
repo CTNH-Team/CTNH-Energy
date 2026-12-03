@@ -29,8 +29,7 @@ public final class CTNHEnergyPonderScenes {
                 AEBlockIds.DAMAGED_BUDDING_QUARTZ,
                 AEItems.CERTUS_QUARTZ_CRYSTAL.id())
                 .addStoryBoard("budding_quartz/budding_quart", BuddingQuartz::obtain, AEOriginal)
-                .addStoryBoard("budding_quartz/budding_quart", BuddingQuartz::grow, AEOriginal)
-                .addStoryBoard("budding_quartz/budding_quart", BuddingQuartz::repair, AEOriginal);
+                .addStoryBoard("budding_quartz/budding_quart", BuddingQuartz::grow, AEOriginal);
 
         // 线缆
         helper.forComponents(CTNHEnergyPonderTags.cableComponents())

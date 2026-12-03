@@ -1,7 +1,6 @@
 // 代码来源于Create Delights's PonderJs，原作者为SSW，已获得授权
 package tech.luckyblock.mcmod.ctnhenergy.client.ponder.ae2;
 
-import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
@@ -9,7 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
 import appeng.core.definitions.AEBlocks;
-import appeng.core.definitions.AEItems;
 import tech.luckyblock.mcmod.ctnhenergy.client.ponder.CTNHEnergyPonderSceneBuilder;
 
 public class BuddingQuartz {
@@ -127,30 +125,4 @@ public class BuddingQuartz {
         scene.idle(20);
     }
 
-    public static void repair(SceneBuilder builder, SceneBuildingUtil util) {
-        CTNHEnergyPonderSceneBuilder scene = new CTNHEnergyPonderSceneBuilder(builder);
-        scene.title("budding_quartz_repair", "Repairing Budding Quartz", "赛特斯石英母岩的修复");
-        scene.configureBasePlate(0, 0, 5);
-        scene.showBasePlate();
-        scene.world().setBlocks(util.select().position(2, 1, 2), AEBlocks.QUARTZ_BLOCK.block().defaultBlockState(),
-                false);
-        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
-        scene.idle(10);
-        scene.showText(100, "Your budding quartz degraded to a quartz block?", "母岩退化到石英块了？");
-        scene.idle(20);
-        scene.markAsFinished();
-        scene.idle(20);
-        scene.overlay()
-                .showControls(util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.UP), Pointing.DOWN, 20)
-                .rightClick()
-                .withItem(AEItems.CERTUS_QUARTZ_CRYSTAL.asItem().getDefaultInstance());
-        scene.idle(60);
-        scene.showText(60, "Right-click with a budding quartz of the same tier for a 50% chance to upgrade it!",
-                "手持与放置的相同等级的母岩右键右击它就有50%的概率生成一个更高级的母岩！")
-                .attachKeyFrame();
-        scene.idle(60);
-        scene.showText(60, "You can obtain flawless budding quartz this way!", "使用该方法修复可以获取无瑕母岩！")
-                .attachKeyFrame();
-        scene.idle(60);
-    }
 }
