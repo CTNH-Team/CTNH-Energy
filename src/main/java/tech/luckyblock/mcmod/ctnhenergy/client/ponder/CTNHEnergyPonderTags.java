@@ -1,19 +1,45 @@
 package tech.luckyblock.mcmod.ctnhenergy.client.ponder;
 
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 
 import appeng.api.ids.AEBlockIds;
 import appeng.api.ids.AEPartIds;
+import appeng.api.util.AEColor;
 import appeng.core.definitions.AEItems;
+import appeng.core.definitions.AEParts;
 import tech.luckyblock.mcmod.ctnhenergy.CTNHEnergy;
+import tech.vixhentx.mcmod.ctnhlib.client.ponder.CTNHPonderItemTags;
 import tech.vixhentx.mcmod.ctnhlib.client.ponder.CTNHPonderTagHelper;
+import tech.vixhentx.mcmod.ctnhlib.client.ponder.PonderTagItemGroups;
+
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Stream;
 
 import static tech.luckyblock.mcmod.ctnhenergy.CTNHEnergy.REGISTRATE;
 
 public final class CTNHEnergyPonderTags {
 
     public static final ResourceLocation AEOriginal = ResourceLocation.tryBuild(CTNHEnergy.MODID, "ae_original");
+
+    private static final List<ResourceLocation> CABLES = Stream.of(AEPartIds.CABLE_GLASS, AEPartIds.CABLE_COVERED,
+            AEPartIds.CABLE_DENSE_COVERED, AEPartIds.CABLE_SMART, AEPartIds.CABLE_DENSE_SMART)
+            .flatMap(parts -> parts.values().stream())
+            .toList();
+
+    private static final List<TagKey<Item>> CABLE_ITEM_TAGS = Stream
+            .of("glass_cable", "covered_cable", "covered_dense_cable", "smart_cable", "smart_dense_cable")
+            .map(path -> TagKey.create(Registries.ITEM, ResourceLocation.tryBuild("ae2", path)))
+            .toList();
+
+    static List<ResourceLocation> cableComponents() {
+        return CTNHPonderItemTags.components(CABLES, CABLE_ITEM_TAGS);
+    }
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {
         CTNHPonderTagHelper.registerTag(REGISTRATE, helper, AEOriginal,
@@ -33,11 +59,15 @@ public final class CTNHEnergyPonderTags {
         aeTag.add(AEBlockIds.DAMAGED_BUDDING_QUARTZ);
         aeTag.add(AEItems.CERTUS_QUARTZ_CRYSTAL.id());
         // 线缆 (所有颜色)
-        for (var rl : AEPartIds.CABLE_GLASS.values()) aeTag.add(rl);
-        for (var rl : AEPartIds.CABLE_COVERED.values()) aeTag.add(rl);
-        for (var rl : AEPartIds.CABLE_DENSE_COVERED.values()) aeTag.add(rl);
-        for (var rl : AEPartIds.CABLE_SMART.values()) aeTag.add(rl);
-        for (var rl : AEPartIds.CABLE_DENSE_SMART.values()) aeTag.add(rl);
+        cableComponents().forEach(aeTag::add);
+        for (var family : List.of(AEParts.GLASS_CABLE, AEParts.COVERED_CABLE, AEParts.COVERED_DENSE_CABLE,
+                AEParts.SMART_CABLE, AEParts.SMART_DENSE_CABLE)) {
+            var items = Arrays.stream(AEColor.values())
+                    .sorted(Comparator.comparing(color -> color != AEColor.TRANSPARENT))
+                    .map(family::item)
+                    .toList();
+            PonderTagItemGroups.addGroup(AEOriginal, items);
+        }
         // ME控制器
         aeTag.add(AEBlockIds.CONTROLLER);
         // 合成处理器

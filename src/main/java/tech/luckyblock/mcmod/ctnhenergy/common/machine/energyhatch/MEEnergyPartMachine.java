@@ -41,7 +41,7 @@ public class MEEnergyPartMachine extends MEPartMachine {
 
     public MEEnergyPartMachine(IMachineBlockEntity holder, IO io) {
         super(holder, UV, io, false, false);
-        this.energyContainer = new MEStorageEUHandler(this, io, nodeSupplier);
+        this.energyContainer = attachTrait(new MEStorageEUHandler(this, io, nodeSupplier));
     }
 
     @Override
