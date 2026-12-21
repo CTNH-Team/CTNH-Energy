@@ -59,8 +59,7 @@ public class ForgeClientEventHandler {
 
     /**
      * Shift + left click on an entry of the AE2 crafting status UI (scheduled or currently crafting)
-     * highlights the pattern providers holding a pattern for that item, reusing ExtendedAE's outline
-     * renderer and chat message.
+     * highlights the pattern providers holding a pattern for that item.
      * <p>
      * The press only reaches this event because EmiAeBaseScreenStackProviderMixin reports crafting
      * status stacks as non-clickable while shift is held; otherwise EMI consumes it inside its

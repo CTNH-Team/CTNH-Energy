@@ -17,8 +17,10 @@ import appeng.api.networking.security.IActionHost;
 import appeng.api.stacks.AEKey;
 import appeng.menu.me.crafting.CraftingCPUMenu;
 import appeng.parts.AEBasePart;
+import com.glodblock.github.extendedae.util.MessageUtil;
 import lombok.NoArgsConstructor;
 import org.jetbrains.annotations.Nullable;
+import tech.vixhentx.mcmod.ctnhlib.network.packets.BlockHighlightPacket;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -30,12 +32,14 @@ import static com.lowdragmc.lowdraglib.networking.LDLNetworking.NETWORK;
 /**
  * Sent when the player shift clicks a scheduled/crafting entry inside the AE2 crafting status UI.
  * The server resolves the crafting providers holding a pattern for that key inside the grid of the
- * terminal the player has open and answers with {@link HighlightBlocksPacket}.
+ * terminal the player has open and answers with a {@link BlockHighlightPacket} per position.
  */
 @NoArgsConstructor
 public class LocatePatternProviderPacket implements IPacket {
 
     private static final int MAX_HIGHLIGHTS = 32;
+    private static final int MAX_CHAT_LINES = 4;
+    private static final String CHAT_KEY = "chat.ex_pattern_access_terminal.pos";
 
     private AEKey what;
 
@@ -69,8 +73,14 @@ public class LocatePatternProviderPacket implements IPacket {
             return;
         }
         var positions = findProviders(node.getGrid(), player.level());
-        if (!positions.isEmpty()) {
-            NETWORK.sendToPlayer(new HighlightBlocksPacket(positions), player);
+        for (int i = 0; i < positions.size(); i++) {
+            var pos = positions.get(i);
+            NETWORK.sendToPlayer(new BlockHighlightPacket(pos), player);
+            if (i < MAX_CHAT_LINES) {
+                player.displayClientMessage(
+                        MessageUtil.createEnhancedHighlightMessage(player, pos, player.level().dimension(), CHAT_KEY),
+                        false);
+            }
         }
     }
 
